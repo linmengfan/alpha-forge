@@ -1,0 +1,17 @@
+# Reuse the verified production runtime, including its OCR tools.
+ARG BASE
+FROM ${BASE}
+USER root
+WORKDIR /app
+RUN uv pip uninstall --python /app/.venv/bin/python alpha-forge stock-panel tickflow && \
+    rm -r /app/app /app/static /app/stock_shared && rm -f /app/tiers.yaml
+COPY wheels/ /tmp/alpha-forge-wheel/
+RUN uv pip install --python /app/.venv/bin/python --no-index --no-deps /tmp/alpha-forge-wheel/*.whl
+COPY app/ /app/app/
+COPY stock_shared/ /app/stock_shared/
+COPY static/ /app/static/
+COPY pyproject.toml uv.lock NOTICE LICENSE /app/
+RUN chmod -R a+rX /app/app /app/static /app/stock_shared
+ENV PYTHONPATH=/app STATIC_DIR=/app/static
+USER appuser
+

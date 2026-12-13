@@ -1,0 +1,15 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.venv*
+**/dist
+**/*.tsbuildinfo
+**/*.env
+**/.env
+data
+data-dev
+data-test
+deploy
+.private
+**/.private
+

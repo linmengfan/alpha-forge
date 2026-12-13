@@ -1,0 +1,298 @@
+{
+  "version": "ashare-python-v1",
+  "sampleUniverse": 490,
+  "dataDigest": "9b4557d042303110a17a90cf3ee624169e525b43135b989cdf7030de25bc4718",
+  "folds": {
+    "development": {
+      "start": "2026-01-28",
+      "end": "2026-06-18",
+      "rules": {
+        "baseline": {
+          "observations": 40085,
+          "days": 87,
+          "r": -0.136,
+          "win": 44.249,
+          "up10": 7.773,
+          "down10": 6.313,
+          "excessPp": 0.0,
+          "block95Pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "technical_any": {
+          "observations": 7124,
+          "days": 87,
+          "r": 0.395,
+          "win": 46.764,
+          "up10": 14.192,
+          "down10": 12.947,
+          "excessPp": 0.531,
+          "block95Pp": [
+            -0.122,
+            1.091
+          ]
+        },
+        "bullish_alignment": {
+          "observations": 6669,
+          "days": 87,
+          "r": 0.436,
+          "win": 47.087,
+          "up10": 14.639,
+          "down10": 13.023,
+          "excessPp": 0.572,
+          "block95Pp": [
+            -0.148,
+            1.177
+          ]
+        },
+        "trend_breakout": {
+          "observations": 388,
+          "days": 83,
+          "r": -1.863,
+          "win": 37.601,
+          "up10": 12.107,
+          "down10": 22.98,
+          "excessPp": -1.668,
+          "block95Pp": [
+            -3.71,
+            0.47
+          ]
+        },
+        "volume_price_surge": {
+          "observations": 356,
+          "days": 83,
+          "r": -0.311,
+          "win": 39.496,
+          "up10": 8.412,
+          "down10": 13.1,
+          "excessPp": -0.157,
+          "block95Pp": [
+            -1.706,
+            1.521
+          ]
+        },
+        "small_float": {
+          "observations": 30712,
+          "days": 87,
+          "r": -0.261,
+          "win": 43.932,
+          "up10": 7.249,
+          "down10": 6.428,
+          "excessPp": -0.125,
+          "block95Pp": [
+            -0.266,
+            0.007
+          ]
+        },
+        "small_float_strong_flow": {
+          "observations": 652,
+          "days": 43,
+          "r": 0.681,
+          "win": 45.315,
+          "up10": 17.492,
+          "down10": 15.611,
+          "excessPp": 0.891,
+          "block95Pp": [
+            -0.213,
+            2.207
+          ]
+        }
+      }
+    },
+    "validation": {
+      "start": "2026-06-22",
+      "end": "2026-08-24",
+      "rules": {
+        "baseline": {
+          "observations": 18907,
+          "days": 41,
+          "r": -0.529,
+          "win": 47.224,
+          "up10": 9.142,
+          "down10": 12.308,
+          "excessPp": -0.0,
+          "block95Pp": [
+            -0.0,
+            -0.0
+          ]
+        },
+        "technical_any": {
+          "observations": 1136,
+          "days": 41,
+          "r": -4.402,
+          "win": 30.602,
+          "up10": 6.038,
+          "down10": 26.278,
+          "excessPp": -3.873,
+          "block95Pp": [
+            -5.848,
+            -1.962
+          ]
+        },
+        "bullish_alignment": {
+          "observations": 1012,
+          "days": 41,
+          "r": -5.416,
+          "win": 25.827,
+          "up10": 4.428,
+          "down10": 28.837,
+          "excessPp": -4.887,
+          "block95Pp": [
+            -7.234,
+            -2.582
+          ]
+        },
+        "trend_breakout": {
+          "observations": 40,
+          "days": 20,
+          "r": -1.9,
+          "win": 45.75,
+          "up10": 5.167,
+          "down10": 15.0,
+          "excessPp": -0.954,
+          "block95Pp": [
+            -3.928,
+            1.616
+          ]
+        },
+        "volume_price_surge": {
+          "observations": 109,
+          "days": 38,
+          "r": -1.692,
+          "win": 41.412,
+          "up10": 8.222,
+          "down10": 11.987,
+          "excessPp": -1.301,
+          "block95Pp": [
+            -2.878,
+            0.036
+          ]
+        },
+        "small_float": {
+          "observations": 14739,
+          "days": 41,
+          "r": -0.334,
+          "win": 48.265,
+          "up10": 9.124,
+          "down10": 11.362,
+          "excessPp": 0.195,
+          "block95Pp": [
+            -0.079,
+            0.489
+          ]
+        },
+        "small_float_strong_flow": {
+          "observations": 822,
+          "days": 41,
+          "r": -2.057,
+          "win": 42.615,
+          "up10": 13.978,
+          "down10": 25.621,
+          "excessPp": -1.529,
+          "block95Pp": [
+            -2.944,
+            0.003
+          ]
+        }
+      }
+    },
+    "holdout": {
+      "start": "2026-08-25",
+      "end": "2026-11-05",
+      "rules": {
+        "baseline": {
+          "observations": 19318,
+          "days": 42,
+          "r": -1.325,
+          "win": 36.997,
+          "up10": 5.021,
+          "down10": 7.709,
+          "excessPp": 0.0,
+          "block95Pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "technical_any": {
+          "observations": 3047,
+          "days": 42,
+          "r": -2.027,
+          "win": 33.96,
+          "up10": 5.99,
+          "down10": 14.455,
+          "excessPp": -0.702,
+          "block95Pp": [
+            -1.322,
+            -0.062
+          ]
+        },
+        "bullish_alignment": {
+          "observations": 2788,
+          "days": 42,
+          "r": -2.085,
+          "win": 33.776,
+          "up10": 6.105,
+          "down10": 14.828,
+          "excessPp": -0.76,
+          "block95Pp": [
+            -1.449,
+            -0.04
+          ]
+        },
+        "trend_breakout": {
+          "observations": 182,
+          "days": 41,
+          "r": -2.711,
+          "win": 31.615,
+          "up10": 7.56,
+          "down10": 20.055,
+          "excessPp": -1.431,
+          "block95Pp": [
+            -4.742,
+            2.045
+          ]
+        },
+        "volume_price_surge": {
+          "observations": 221,
+          "days": 41,
+          "r": -1.521,
+          "win": 36.902,
+          "up10": 5.511,
+          "down10": 11.735,
+          "excessPp": -0.2,
+          "block95Pp": [
+            -1.096,
+            0.767
+          ]
+        },
+        "small_float": {
+          "observations": 15348,
+          "days": 42,
+          "r": -1.197,
+          "win": 36.655,
+          "up10": 5.46,
+          "down10": 7.119,
+          "excessPp": 0.128,
+          "block95Pp": [
+            -0.049,
+            0.32
+          ]
+        },
+        "small_float_strong_flow": {
+          "observations": 601,
+          "days": 42,
+          "r": -1.746,
+          "win": 39.287,
+          "up10": 9.764,
+          "down10": 20.067,
+          "excessPp": -0.422,
+          "block95Pp": [
+            -1.445,
+            0.58
+          ]
+        }
+      }
+    }
+  }
+}
