@@ -66,7 +66,7 @@ function ModelCard({ entry }: {entry: ResearchModel}) {
 export function ResearchModels() {
   const data=useQuery({queryKey:['research-models'],queryFn:()=>trendRequest<{items:ResearchModel[]}>('/models')})
   return <section className="space-y-5 pb-5 border-b border-border">
-    <header className="flex flex-wrap justify-between items-start gap-3"><div><h2 className="text-2xl font-semibold tracking-tight">研究模型</h2><p className="text-sm text-secondary mt-2 leading-6">普通推理与深度研究分别配置，在趋势对话中按需选择。</p></div><Link to="/trend-chat" className="inline-flex gap-1 items-center text-xs text-accent py-2">前往趋势对话<ArrowUpRight size={15}/></Link></header>
+    <header className="flex flex-wrap justify-between items-start gap-3"><div><h2 className="text-2xl font-semibold tracking-tight">研究模型</h2><p className="text-sm text-secondary mt-2 leading-6">普通推理与深度研究分别配置，在智能问答中按需选择。</p></div><Link to="/trend-chat" className="inline-flex gap-1 items-center text-xs text-accent py-2">前往智能问答<ArrowUpRight size={15}/></Link></header>
     {data.isLoading&&<p className="text-sm text-muted">正在读取模型配置…</p>}
     {data.error&&<p role="alert" className="text-danger text-sm">{data.error.message}</p>}
     <div className="grid xl:grid-cols-2 gap-5">{data.data?.items.map(entry=><ModelCard key={`${entry.mode}:${entry.revision}:${JSON.stringify(entry.config)}`} entry={entry}/>)}</div>

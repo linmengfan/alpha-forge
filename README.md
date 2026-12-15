@@ -101,7 +101,7 @@ uv run pytest tests/test_trend_agent.py tests/test_overview_indices.py -q
 | `DATA_DIR` | 行情文件、登录和模型配置的目录 |
 | `AUTH_PASSWORD` | 首次启动的登录密码 |
 | `STOCK_QUOTE_API_KEY` | 老狗行情密钥。页面里保存的值优先于环境变量 |
-| `STOCK_QUOTE_BASE_URL` | 默认 `https://www.laogoudata.cn/api` |
+| `STOCK_QUOTE_BASE_URL` | 默认 `http://134.175.45.143:9000`（广州后端直连）；注册/API Key 仍走 `https://www.laogoudata.cn/` |
 | `AI_BASE_URL` / `AI_MODEL` / `AI_API_KEY` | 趋势对话模型。网页搜索要求这是 DeepSeek |
 
 示例见 [.env.example](.env.example)。`.env`、`data/` 和 `.private/` 已在 `.gitignore` 中，不要提交。

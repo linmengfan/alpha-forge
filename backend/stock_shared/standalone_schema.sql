@@ -74,9 +74,9 @@ CREATE TABLE IF NOT EXISTS public.quote_source (
     base_url VARCHAR(300) NOT NULL,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
--- 服务调用：https://www.laogoudata.cn/api/v2/... ；注册/API Key：https://www.laogoudata.cn/
+-- 服务调用：http://134.175.45.143:9000/api/v2/... （直连广州后端）；注册/API Key：https://www.laogoudata.cn/
 INSERT INTO public.quote_source(id, base_url, updated_at)
-VALUES (1, 'https://www.laogoudata.cn', CURRENT_TIMESTAMP)
+VALUES (1, 'http://134.175.45.143:9000', CURRENT_TIMESTAMP)
 ON CONFLICT (id) DO UPDATE SET base_url=EXCLUDED.base_url, updated_at=EXCLUDED.updated_at;
 
 CREATE TABLE IF NOT EXISTS public.industry_flow_catalog (

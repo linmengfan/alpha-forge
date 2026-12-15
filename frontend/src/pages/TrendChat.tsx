@@ -74,13 +74,14 @@ export function TrendChat(){
     {icon:GitBranch,title:'今天资金去哪了',hint:'板块资金流向简报',question:'今天资金都跑哪里去了'},
     {icon:Gauge,title:'市场环境如何',hint:'情绪与涨跌结构',question:'现在市场环境怎么样'},
     {icon:Zap,title:'读懂一只股票',hint:'拆解趋势与资金证据',question:'分析000001的日线趋势，说明技术和资金缺口'},
+    {icon:BookOpen,title:'看财报与基本面',hint:'财务质量与估值缺口',question:'分析600519最新财报，说明基本面与估值缺口'},
     {icon:Layers3,title:'对比不同机会',hint:'同一口径，多股比较',question:'比较600519与000001的趋势依据'},
     {icon:ShieldCheck,title:'检视我的持仓',hint:'核对持有股票的风险',question:'分析我标记持有的股票'},
   ]
   const marketMode=p?.mode==='market'||!!p?.market_report||!!p?.market_evidence?.length
   return <div className="h-full min-h-0 w-full flex flex-col overflow-hidden text-foreground" data-testid="trend-workspace">
     <header className="shrink-0 min-h-16 flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 lg:px-6 py-3">
-      <div className="flex items-center gap-3 min-w-0"><button aria-label={historyOpen?'收起研究历史':'展开研究历史'} aria-expanded={historyOpen} onClick={()=>setHistoryOpen(!historyOpen)} className="p-2 rounded-lg hover:bg-elevated text-secondary">{historyOpen?<PanelLeftClose size={20}/>:<PanelLeftOpen size={20}/>}</button><MessageSquare className="text-accent hidden sm:block" size={21}/><h1 className="text-lg font-semibold">趋势对话</h1><span className="hidden xl:block text-xs text-muted">砺金 · A 股研究工作台</span></div>
+      <div className="flex items-center gap-3 min-w-0"><button aria-label={historyOpen?'收起研究历史':'展开研究历史'} aria-expanded={historyOpen} onClick={()=>setHistoryOpen(!historyOpen)} className="p-2 rounded-lg hover:bg-elevated text-secondary">{historyOpen?<PanelLeftClose size={20}/>:<PanelLeftOpen size={20}/>}</button><MessageSquare className="text-accent hidden sm:block" size={21}/><h1 className="text-lg font-semibold">智能问答</h1><span className="hidden xl:block text-xs text-muted">砺金 · A 股研究工作台</span></div>
       <div className="flex items-center gap-1 sm:gap-2 text-xs"><button className="rounded-lg px-3 py-2 hover:bg-elevated flex items-center gap-1.5" onClick={()=>{fresh.current=true;try{localStorage.removeItem('trend-last-job')}catch{/* ignore */};choose('');setMessage('')}}><Plus size={15}/><span>新对话</span></button><Link className="rounded-lg px-3 py-2 hover:bg-elevated text-secondary hidden sm:block" to="/skills">Skill 管理</Link><Link className="rounded-lg px-3 py-2 hover:bg-elevated text-secondary flex items-center gap-1" to="/settings?tab=ai">模型配置<ArrowUpRight size={14}/></Link></div>
     </header>
     <nav aria-label="研究视图" className="shrink-0 flex gap-5 border-b border-border px-5 lg:px-8 text-sm"><button onClick={()=>setParams(id?{job:id}:{})} className={`py-3 border-b-2 ${!recordsView?'border-accent text-accent':'border-transparent text-secondary'}`}>对话</button><button onClick={()=>setParams(id?{job:id,view:'records'}:{view:'records'})} className={`py-3 border-b-2 ${recordsView?'border-accent text-accent':'border-transparent text-secondary'}`}>研究记录与复盘</button></nav>
@@ -160,7 +161,7 @@ export function TrendChat(){
           </div>}
           {parent&&<p className="text-xs text-accent mb-2 flex items-center gap-2">追问原报告 · 沿用冻结证据<button onClick={()=>setParent('')} className="underline">改为新研究</button></p>}
           <div className="relative rounded-xl border border-border bg-base focus-within:border-accent/50 transition-colors">
-            <textarea id="research-question" aria-label="研究问题" value={message} onChange={e=>setMessage(e.target.value)} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.nativeEvent.isComposing&&!busy&&message.trim()&&chosenModel?.configured){e.preventDefault();submit()}}} placeholder={parent?'继续追问这份报告的依据、风险或缺口…':'输入研究问题，或用 /skill-name 指定 Skill…'} maxLength={2000} className={`block w-full resize-none bg-transparent px-4 py-3 pr-12 text-[16px] text-foreground leading-7 outline-none placeholder:text-muted/70 ${expanded?'h-[min(32dvh,280px)]':'h-24 sm:h-28'}`}/>
+            <textarea id="research-question" aria-label="研究问题" value={message} onChange={e=>setMessage(e.target.value)} onKeyDown={e=>{if(e.key!=='Enter'||e.shiftKey||e.nativeEvent.isComposing||e.keyCode===229)return;e.preventDefault();if(!busy&&message.trim()&&chosenModel?.configured)submit()}} placeholder={parent?'继续追问这份报告的依据、风险或缺口…':'输入研究问题，或用 /skill-name 指定 Skill…'} maxLength={2000} className={`block w-full resize-none bg-transparent px-4 py-3 pr-12 text-[16px] text-foreground leading-7 outline-none placeholder:text-muted/70 ${expanded?'h-[min(32dvh,280px)]':'h-24 sm:h-28'}`}/>
             <button aria-label={expanded?'收起输入框':'放大输入框'} aria-expanded={expanded} onClick={()=>setExpanded(!expanded)} className="absolute top-2 right-2 p-2 text-muted hover:text-foreground hover:bg-elevated rounded-lg">{expanded?<Minimize2 size={16}/>:<Maximize2 size={16}/>}</button>
           </div>
           {(error||skills.error||models.error)&&<p role="alert" className="text-sm text-danger mt-2 max-h-16 overflow-y-auto">{error||skills.error?.message||models.error?.message}</p>}
@@ -173,7 +174,7 @@ export function TrendChat(){
             </div>
             <button onClick={submit} disabled={busy||!message.trim()||!chosenModel?.configured} className="rounded-xl bg-accent text-white px-4 sm:px-6 py-2.5 text-sm font-medium flex items-center gap-2 hover:brightness-110 disabled:opacity-40">{busy?<Loader2 className="animate-spin" size={17}/>:<ArrowUp size={17}/>}发送</button>
           </div>
-          <div className="hidden sm:flex justify-between gap-2 mt-2 text-[11px] text-muted"><span>每股最多六轮调用，仅提交研究后使用额度。</span><span>Ctrl / ⌘ + Enter 发送</span></div>
+          <div className="hidden sm:flex justify-between gap-2 mt-2 text-[11px] text-muted"><span>每股最多六轮调用，仅提交研究后使用额度。</span><span>Enter 发送 · Shift + Enter 换行</span></div>
         </section>
         </>}
       </div>

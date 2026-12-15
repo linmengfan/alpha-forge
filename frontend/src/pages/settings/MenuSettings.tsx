@@ -34,7 +34,7 @@ const BUILTIN_PAGES: NavEntry[] = [
   { id: '/', label: '看板', type: 'builtin', visible: true },
   { id: '/watchlist', label: '股票列表', type: 'builtin', visible: true },
   { id: '/screener', label: '策略', type: 'builtin', visible: true },
-  { id: '/trend-chat', label: '趋势对话', type: 'builtin', visible: true },
+  { id: '/trend-chat', label: '智能问答', type: 'builtin', visible: true },
   { id: '/trend-records', label: '趋势记录与复盘', type: 'builtin', visible: true },
   { id: '/skills', label: 'Skill 管理', type: 'builtin', visible: true },
   { id: '/backtest', label: '回测', type: 'builtin', visible: true },

@@ -81,7 +81,7 @@ const nav = [
   { to: '/watchlist',  label: '股票列表', icon: Star },
   { to: '/screener',   label: '策略',   icon: ScanSearch },
   { to: '/stock-research', label: '选股研究', icon: BookOpenCheck },
-  { to: '/trend-chat', label: '趋势对话', icon: MessageSquare },
+  { to: '/trend-chat', label: '智能问答', icon: MessageSquare },
   { to: '/trend-records', label: '趋势记录与复盘', icon: BookOpenCheck },
   { to: '/skills', label: 'Skill 管理', icon: Puzzle },
   { to: '/backtest',   label: '回测', icon: History },

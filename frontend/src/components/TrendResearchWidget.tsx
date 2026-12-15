@@ -8,7 +8,7 @@ export function TrendResearchWidget({compact=false}:{compact?:boolean}){
   const query=useQuery({queryKey:['trend-review-overview'],queryFn:()=>trendRequest<ReviewOverview>('/research-overview'),staleTime:30000,refetchInterval:()=>document.hidden?false:60000})
   const d=query.data,m=d?.metrics,latest=d?.latest_batch,lm=latest?.metrics
   const count=(v:number|undefined)=>v??'—'
-  return <section aria-label="趋势对话表现" className={'min-w-0 rounded-card border border-border '+(compact?'bg-surface/80 p-1.5 shadow-[0_1px_2px_hsl(var(--border)/0.4)] backdrop-blur-sm':'bg-surface p-4')}>
+  return <section aria-label="智能问答表现" className={'min-w-0 rounded-card border border-border '+(compact?'bg-surface/80 p-1.5 shadow-[0_1px_2px_hsl(var(--border)/0.4)] backdrop-blur-sm':'bg-surface p-4')}>
     <header className="mb-3 flex items-baseline justify-between gap-3">
       <h2 className={(compact?'text-xs':'text-sm')+' font-semibold text-foreground'}>研究效果与复盘</h2>
       <Link to="/trend-records" className="text-accent text-[11px] flex gap-1 items-center">详情<ArrowUpRight size={12}/></Link>

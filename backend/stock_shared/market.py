@@ -116,8 +116,9 @@ def persist_daily(fetch, symbols, repo, count, start_date, end_date, on_chunk_do
         raise RuntimeError(f"共享日线已保留成功记录，{len(failed)} 只缺失行情待重试")
     return data.height
 
-# 老狗数据：控制台/注册 https://www.laogoudata.cn/ ；行情接口 https://www.laogoudata.cn/api/v2/...
-DEFAULT_QUOTE_ORIGIN = "https://www.laogoudata.cn"
+# 老狗数据：控制台/注册仍走域名 https://www.laogoudata.cn/（正规门面）；
+# 行情接口直连广州腾讯云后端 http://134.175.45.143:9000/api/v2/...（不绕 CF）
+DEFAULT_QUOTE_ORIGIN = "http://134.175.45.143:9000"
 
 
 def normalize_quote_origin(url: str) -> str:
