@@ -118,6 +118,12 @@ class RewritingCursor:
     def __getattr__(self, name):
         return getattr(self._cur, name)
 
+    def __iter__(self):
+        return iter(self._cur)
+
+    def __next__(self):
+        return next(self._cur)
+
     def __enter__(self):
         self._cur.__enter__()
         return self

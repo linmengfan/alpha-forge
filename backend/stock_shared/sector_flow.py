@@ -101,11 +101,11 @@ def _universe(conn, day: date, period: str) -> list[dict]:
                 rows.append({"code": code, "name": name or code, "industry": sector or "未分类"})
             return rows
     rows = conn.execute(
-        """SELECT b.code, coalesce(nullif(b.name,''), b.code),
-                  coalesce(nullif(i.industry,''), nullif(b.industry,''), '未分类')
-           FROM public.stock_basic b
-           LEFT JOIN tickflow.stock_industry i ON i.code=b.code
-           WHERE b.code ~ '^(00|30|60|68)[0-9]{4}$'"""
+        """SELECT s.code, coalesce(nullif(btrim(s.name), ''), s.code),
+                  coalesce(nullif(btrim(s.industry), ''), '未分类')
+           FROM tickflow.stock_master s
+           WHERE s.code ~ '^(00|30|60|68)[0-9]{4}$'
+           ORDER BY s.code"""
     ).fetchall()
     return [{"code": c, "name": n, "industry": ind} for c, n, ind in rows]
 
