@@ -76,7 +76,7 @@ def test_prepare_market_freezes_evidence_without_stock_items(monkeypatch,tmp_pat
     monkeypatch.setattr(ev.stock_list,'catalog',lambda _:CATALOG)
     monkeypatch.setattr(ev.market,'service_url',lambda _:'http://unused')
     from stock_shared import trend_market as tm
-    monkeypatch.setattr(tm,'collect_evidence',lambda root,d,topics:([{
+    monkeypatch.setattr(tm,'collect_evidence',lambda root,d,topics,**kw:([{
         'id':'market:fund_flow','kind':'fund_flow','source':'板块资金流向','as_of':str(d),
         'summary':'净流入前部 银行','data':{'inflow':['银行']},
     }], []))

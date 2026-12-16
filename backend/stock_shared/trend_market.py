@@ -37,11 +37,27 @@ def _sector_usable(data) -> bool:
     return status not in {"INSUFFICIENT", "FAILED", "RUNNING"}
 
 
+def _sector_day(day):
+    """未指定日期时，盘中优先取当天已入库的资金快照，而不是上一交易日收盘。"""
+    today = datetime.now(market.CN).date()
+    if day >= today:
+        return day
+    for period in ("LIVE", "AM", "PM", "DAY"):
+        try:
+            if _sector_usable(sector_flow.view(day=today, period=period)):
+                return today
+        except Exception:  # noqa: BLE001 - probe today's frames only
+            continue
+    return day
+
+
 def _sector_pack(day):
     gaps = []
     data = None
     chosen = None
-    for period in ("DAY", "LIVE", "PM", "AM"):
+    today = datetime.now(market.CN).date()
+    periods = ("LIVE", "DAY", "AM", "PM") if day >= today else ("DAY", "LIVE", "PM", "AM")
+    for period in periods:
         try:
             candidate = sector_flow.view(day=day, period=period)
         except Exception as exc:  # noqa: BLE001 - evidence pack must degrade, not abort other topics
@@ -50,8 +66,8 @@ def _sector_pack(day):
         if _sector_usable(candidate):
             data = candidate
             chosen = period
-            if period != "DAY":
-                gaps.append(f"DAY 证据不足，已改用 {period} 快照")
+            if period != periods[0]:
+                gaps.append(f"{periods[0]} 证据不足，已改用 {period} 快照")
             break
         info = ((candidate or {}).get("graph") or {}).get("info") or {}
         gaps.append(
@@ -212,7 +228,7 @@ TOPIC_BUILDERS = {
 }
 
 
-def collect_evidence(root, day, topics):
+def collect_evidence(root, day, topics, allow_intraday=False):
     ordered = list(dict.fromkeys(topics or ["fund_flow", "regime", "indices"]))
     # Broad market questions also get overview breadth once.
     if any(t in ordered for t in ("regime", "sector", "fund_flow")) and "overview" not in ordered:
@@ -220,19 +236,20 @@ def collect_evidence(root, day, topics):
     evidence = []
     all_gaps = []
     for topic in ordered:
+        topic_day = _sector_day(day) if allow_intraday and topic in ("fund_flow", "sector") else day
         if topic == "overview":
             eid, source, pack = "market:overview", "市场涨跌与情绪总览", _overview_pack(root, day)
         else:
             builder = TOPIC_BUILDERS.get(topic)
             if not builder:
                 continue
-            eid, source, pack = builder(root, day)
+            eid, source, pack = builder(root, topic_day)
         all_gaps.extend(pack.get("gaps") or [])
         evidence.append(clean({
             "id": eid,
             "kind": topic if topic != "overview" else "overview",
             "source": source,
-            "as_of": str(day),
+            "as_of": str(topic_day),
             "summary": pack["summary"],
             "data": pack["data"],
         }))
@@ -246,7 +263,8 @@ def collect_evidence(root, day, topics):
 
 def prepare_market(root, payload, day, intent):
     topics = intent.get("topics") or ["fund_flow", "regime", "indices"]
-    evidence, gaps = collect_evidence(root, day, topics)
+    # 用户没有指定日期时，盘中资金/板块证据取当天最新快照；显式指定 as_of 时严格按指定日。
+    evidence, gaps = collect_evidence(root, day, topics, allow_intraday=not payload.get("as_of"))
     if not evidence:
         raise ValueError("未能冻结任何市场证据；请稍后重试或改问个股/筛选问题")
     payload["mode"] = "market"
