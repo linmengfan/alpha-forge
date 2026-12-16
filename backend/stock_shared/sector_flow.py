@@ -32,6 +32,7 @@ PERIODS = frozenset({"LIVE", "AM", "PM", "DAY"})
 
 _sync_lock = threading.Lock()
 _sync_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="industry-flow")
+_roster_fallback_logged = False
 
 
 def _hash(text: str) -> str:
@@ -100,14 +101,56 @@ def _universe(conn, day: date, period: str) -> list[dict]:
                 seen.add(code)
                 rows.append({"code": code, "name": name or code, "industry": sector or "未分类"})
             return rows
-    rows = conn.execute(
+    rows = _roster_rows(conn)
+    return [{"code": c, "name": n, "industry": ind} for c, n, ind in rows]
+
+
+def _roster_rows(conn) -> list[tuple]:
+    """股票池优先复用生产「股票研究室」的 stock_basic 名单（同机 FDW 视图 prod_roster）。
+
+    两套档案来源不同（akshare catalog 全量同步 vs tickflow instruments 维表），
+    新股/退市/吸收合并会有几只出入；视图缺失时回退到本库 stock_master，保证可部署性。
+    """
+    try:
+        rows = conn.execute(
+            """SELECT code, coalesce(nullif(btrim(name), ''), code), industry
+               FROM prod_roster
+               WHERE code ~ '^(00|30|60|68)[0-9]{4}$'
+               ORDER BY code"""
+        ).fetchall()
+        if rows:
+            return [(c, n, (ind or "").strip() or "未分类") for c, n, ind in rows]
+    except Exception:
+        global _roster_fallback_logged
+        if not _roster_fallback_logged:
+            _roster_fallback_logged = True
+            LOG.info("prod_roster 不可用，回退本库 stock_master 股票池", exc_info=True)
+    return conn.execute(
         """SELECT s.code, coalesce(nullif(btrim(s.name), ''), s.code),
                   coalesce(nullif(btrim(s.industry), ''), '未分类')
            FROM tickflow.stock_master s
            WHERE s.code ~ '^(00|30|60|68)[0-9]{4}$'
            ORDER BY s.code"""
     ).fetchall()
-    return [{"code": c, "name": n, "industry": ind} for c, n, ind in rows]
+
+
+def _latest_quote_time(items: list[dict]) -> datetime | None:
+    """快照里最新一条逐股 quoteTime（用于把采集时点对齐到快照之后）。"""
+    latest = None
+    for it in items:
+        raw = it.get("quoteTime")
+        if not raw:
+            continue
+        try:
+            qt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if qt.tzinfo is None:
+            qt = qt.replace(tzinfo=CN)
+        qt = qt.astimezone(CN)
+        if latest is None or qt > latest:
+            latest = qt
+    return latest
 
 
 def _member_gap(quote_time, captured, period, price, amount, flow) -> str | None:
@@ -603,8 +646,13 @@ def _capture_sync(period: str) -> dict:
                 raise ValueError("全市场资金快照口径不一致")
             with storage.connect() as conn:
                 universe = _universe(conn, day, period)
+            # 采集时点必须取在快照返回之后：快照里逐股 quoteTime 可晚于请求开始时刻，
+            # 若用请求前的 now，会被误判为「超前」而整批个股失效（曾一次丢失 1080/5227）。
+            cap = _now()
+            latest_qt = _latest_quote_time(data["items"])
+            if latest_qt and cap <= latest_qt and latest_qt - cap <= timedelta(seconds=120):
+                cap = latest_qt + timedelta(seconds=1)
             # 盘后 DAY：放宽窗口，用快照时间当作 15:00 边界
-            cap = now
             if period == "DAY" and now.time() > datetime.strptime("15:10", "%H:%M").time():
                 cap = datetime.combine(day, datetime.strptime("15:00:30", "%H:%M:%S").time(), CN)
                 warning = "盘后按收盘快照入库；采集窗口已放宽。"
